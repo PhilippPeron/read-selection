@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "purpose": "Manual selection-capture matrix for Milestone 0 and Milestone 2",
+  "resultValues": [
+    "pending",
+    "uia-success",
+    "clipboard-fallback-success",
+    "expected-failure",
+    "unexpected-failure"
+  ],
+  "targets": [
+    {
+      "application": "Windows Notepad",
+      "scenario": "Plain text selection",
+      "expectedPrimary": "UI Automation TextPattern",
+      "result": "uia-success",
+      "observed": {
+        "controlType": "DocumentControl",
+        "controlClass": "RichEditD2DPT",
+        "latencyMilliseconds": 66.644,
+        "selectedContentWrittenToResults": false
+      }
+    },
+    {
+      "application": "Microsoft Word",
+      "scenario": "Formatted paragraph selection",
+      "expectedPrimary": "UI Automation TextPattern",
+      "result": "pending"
+    },
+    {
+      "application": "Microsoft Edge or Google Chrome",
+      "scenario": "Web page paragraph selection",
+      "expectedPrimary": "UI Automation TextPattern or clipboard fallback",
+      "result": "pending"
+    },
+    {
+      "application": "Firefox",
+      "scenario": "Web page paragraph selection",
+      "expectedPrimary": "UI Automation TextPattern or clipboard fallback",
+      "result": "pending"
+    },
+    {
+      "application": "Visual Studio Code",
+      "scenario": "Editor selection",
+      "expectedPrimary": "Clipboard fallback",
+      "result": "pending"
+    },
+    {
+      "application": "Microsoft Edge PDF viewer",
+      "scenario": "Selectable PDF paragraph",
+      "expectedPrimary": "Clipboard fallback",
+      "result": "pending"
+    },
+    {
+      "application": "Windows credential or password field",
+      "scenario": "Protected text",
+      "expectedPrimary": "Blocked with actionable error",
+      "result": "expected-failure"
+    }
+  ],
+  "clipboardChecks": [
+    "plain text",
+    "HTML",
+    "rich text",
+    "custom binary format",
+    "copied file list"
+  ],
+  "record": [
+    "application version",
+    "capture method",
+    "latency milliseconds",
+    "clipboard restored",
+    "focus restored",
+    "notes without selected text"
+  ]
+}

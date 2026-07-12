@@ -1,0 +1,19 @@
+{
+  "capture": {
+    "control_class": "RichEditD2DPT",
+    "control_type": "DocumentControl",
+    "elapsed_ms": 66.64430000819266,
+    "method": "uia-text-pattern",
+    "textLength": 81
+  },
+  "environment": {
+    "logicalCpuCount": 8,
+    "physicalCpuCount": 4,
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "python": "3.12.10",
+    "totalMemoryBytes": 34185445376
+  },
+  "success": true,
+  "target": "Windows Notepad"
+}

@@ -1,0 +1,50 @@
+{
+  "conversion": {
+    "elapsedMs": 19.282,
+    "method": "linear-resample-and-channel-duplicate",
+    "outputBytes": 96000,
+    "outputFrames": 12000,
+    "sourceFrames": 11025
+  },
+  "device": "Surface Omnisonic Speakers (2- Surface High Definition Audio)",
+  "elapsedMs": 430.317,
+  "environment": {
+    "logicalCpuCount": 8,
+    "physicalCpuCount": 4,
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "python": "3.12.10",
+    "totalMemoryBytes": 34185445376
+  },
+  "finalError": "NoError",
+  "format": {
+    "bytesPerFrame": 8,
+    "channels": 2,
+    "sampleFormat": "Float",
+    "sampleRate": 48000
+  },
+  "sourceFormat": {
+    "channels": 1,
+    "sampleFormat": "Float",
+    "sampleRate": 44100
+  },
+  "success": true,
+  "toneDurationMs": 250.0,
+  "transitions": [
+    {
+      "elapsedMs": 214.196,
+      "error": "NoError",
+      "state": "ActiveState"
+    },
+    {
+      "elapsedMs": 429.877,
+      "error": "NoError",
+      "state": "IdleState"
+    },
+    {
+      "elapsedMs": 430.306,
+      "error": "NoError",
+      "state": "StoppedState"
+    }
+  ]
+}

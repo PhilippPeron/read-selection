@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": 1,
+  "principles": [
+    "The foreground player is a purpose-built control, not a scaled-down main window.",
+    "Changing size preserves playback state, current sentence, and the screen anchor.",
+    "Local or cloud processing is visible without competing with playback controls.",
+    "No layout depends on blur for contrast."
+  ],
+  "windows": {
+    "main": {
+      "minimumSize": [900, 640],
+      "navigationWidth": 224,
+      "regions": [
+        "navigation",
+        "page-title",
+        "page-content",
+        "persistent-player"
+      ],
+      "readerPage": [
+        "editable-selected-text",
+        "sentence-seek",
+        "playback-controls",
+        "provider-voice-language",
+        "session-recents"
+      ],
+      "providersPage": [
+        "provider-list",
+        "add-provider",
+        "connection-status",
+        "capability-assignments",
+        "provider-editor"
+      ]
+    },
+    "expandedForeground": {
+      "sizeRange": {
+        "width": [420, 480],
+        "height": [280, 360]
+      },
+      "radiusToken": "radius.foreground",
+      "regions": [
+        {
+          "name": "header",
+          "height": 48,
+          "content": [
+            "drag-region",
+            "privacy-badge",
+            "provider-summary",
+            "compact",
+            "icon",
+            "close-to-tray"
+          ]
+        },
+        {
+          "name": "text",
+          "content": [
+            "scrollable-sentence-view",
+            "current-sentence-highlight",
+            "click-to-seek"
+          ]
+        },
+        {
+          "name": "footer",
+          "height": 64,
+          "content": [
+            "previous",
+            "play-pause",
+            "next",
+            "stop",
+            "progress",
+            "speed",
+            "voice",
+            "volume",
+            "talk-about-this"
+          ]
+        }
+      ]
+    },
+    "compactForeground": {
+      "sizeRange": {
+        "width": [360, 420],
+        "height": [60, 64]
+      },
+      "radiusToken": "radius.foreground",
+      "order": [
+        "drag-mark-and-state",
+        "previous",
+        "play-pause-primary",
+        "next",
+        "stop",
+        "speed-chip",
+        "expand"
+      ],
+      "constraints": [
+        "Interactive controls never overlap the drag region.",
+        "Pointer targets remain at least 40 logical pixels.",
+        "Optional sentence text disappears before controls compress.",
+        "The window does not activate when it appears."
+      ]
+    },
+    "iconForeground": {
+      "size": [52, 52],
+      "radiusToken": "radius.icon",
+      "content": [
+        "selection-wave-mark",
+        "state-treatment"
+      ],
+      "interactions": {
+        "click": "restore-compact",
+        "drag": "move-and-save-monitor-anchor",
+        "contextMenu": [
+          "show",
+          "play-pause",
+          "stop-or-end-conversation",
+          "quit"
+        ]
+      }
+    },
+    "voiceChatForeground": {
+      "startAction": "talk-about-this",
+      "compactContent": [
+        "listening-state",
+        "input-level",
+        "automatic-turn-state",
+        "mute",
+        "end-conversation",
+        "expand"
+      ],
+      "expandedContent": [
+        "selected-text-context",
+        "user-transcript",
+        "assistant-transcript",
+        "connection-state",
+        "microphone",
+        "audio-output",
+        "mute",
+        "end-conversation"
+      ],
+      "constraints": [
+        "No push-to-talk control.",
+        "Realtime model handles speech recognition and turn detection.",
+        "User speech automatically interrupts unplayed assistant audio.",
+        "Listening and speaking are distinguishable without color."
+      ]
+    }
+  },
+  "states": {
+    "reading": [
+      "preparing",
+      "buffering",
+      "playing",
+      "paused",
+      "completed",
+      "error"
+    ],
+    "conversation": [
+      "connecting",
+      "listening",
+      "thinking",
+      "speaking",
+      "muted",
+      "reconnecting",
+      "error"
+    ]
+  },
+  "accessibility": {
+    "scaleRangePercent": [100, 200],
+    "reducedMotion": "disable geometry and scale animation",
+    "highContrast": "use opaque system-color fallback",
+    "keyboard": "every action has focus, accessible name, and tooltip",
+    "screenReader": "state announcements are concise and non-repeating"
+  }
+}
